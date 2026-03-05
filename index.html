@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - ซัย สุดหล่อ</title>
+    
+    <!-- นำเข้า Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- นำเข้า Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- นำเข้า Google Fonts (Prompt) -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- ตั้งค่า Tailwind Theme และ CSS เพิ่มเติม -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #0f172a; color: #f8fafc; overflow-x: hidden; }
+        /* ซ่อน Scrollbar แต่ยังเลื่อนได้ */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blue-500 selection:text-white relative">
+
+    <!-- พื้นหลังแสงเรืองแสง (Animated Background Blobs) -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob"></div>
+        <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-indigo-600/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navbar (แถบนำทาง) -->
+    <nav class="fixed top-0 w-full bg-slate-900/70 backdrop-blur-md border-b border-white/10 shadow-lg z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-bold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500 tracking-tight">PORTFOLIO.</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-slate-300 hover:text-blue-400 transition-colors font-medium">ประวัติ</a>
+                    <a href="#portfolio" class="text-slate-300 hover:text-blue-400 transition-colors font-medium">ผลงาน</a>
+                    <a href="#certificates" class="text-slate-300 hover:text-blue-400 transition-colors font-medium">เกียรติบัตร</a>
+                    <a href="#contact" class="text-slate-300 hover:text-blue-400 transition-colors font-medium">ติดต่อ</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (ส่วนแนะนำตัวหลัก) -->
+    <section id="about" class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <!-- รูปโปรไฟล์ -->
+            <div class="w-48 h-48 md:w-64 md:h-64 flex-shrink-0 relative group">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full blur-xl opacity-50 group-hover:opacity-80 transition-opacity duration-500 animate-pulse"></div>
+                <img 
+                    src="https://i.postimg.cc/rySzTDs0/Image-25690305-144223-988.jpg" 
+                    alt="Profile" 
+                    class="w-full h-full object-cover rounded-full border-4 border-slate-800 shadow-2xl relative z-10"
+                />
+            </div>
+            
+            <!-- ข้อมูลแนะนำตัว -->
+            <div class="flex-1 text-center md:text-left">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 font-medium text-sm mb-4 backdrop-blur-sm">
+                    นักศึกษา / นักพัฒนาเว็บไซต์
+                </div>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">
+                    สวัสดี! ฉันชื่อ <br class="md:hidden">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-indigo-400">ซัย สุดหล่อ</span>
+                </h1>
+                <p class="text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
+                    สวัสดีครับ ผมเป็นนักศึกษาที่มีความหลงใหลในการสร้างสรรค์เว็บไซต์และเทคโนโลยีใหม่ๆ ชอบเรียนรู้สิ่งใหม่ๆ อยู่เสมอ และมีความมุ่งมั่นที่จะนำความรู้มาประยุกต์ใช้เพื่อสร้างผลงานที่มีประโยชน์
+                </p>
+                
+                <!-- กล่องแสดงเกรดและการศึกษา -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white/5 backdrop-blur-sm p-5 rounded-2xl border border-white/10 flex items-start gap-4 hover:bg-white/10 transition-colors">
+                        <div class="p-3 bg-blue-500/20 text-blue-400 rounded-xl">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <h3 class="font-bold text-white">การศึกษา</h3>
+                            <p class="text-sm text-slate-400">คณะวิทยาศาสตร์คอมพิวเตอร์</p>
+                            <p class="text-sm text-slate-400">มหาวิทยาลัยเทคโนโลยีแห่งอนาคต</p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-600/80 to-purple-600/80 backdrop-blur-md p-5 rounded-2xl border border-white/10 shadow-lg text-white flex items-start gap-4 hover:scale-[1.02] transition-transform">
+                        <div class="p-3 bg-white/20 rounded-xl">
+                            <i class="fa-solid fa-book-open text-xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <h3 class="font-bold text-blue-50">เกรดเฉลี่ยสะสม (GPAX)</h3>
+                            <div class="text-3xl font-extrabold mt-1">3.85</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section (ส่วนผลงาน) -->
+    <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-3 mb-10">
+                <i class="fa-solid fa-briefcase text-blue-400 text-3xl"></i>
+                <h2 class="text-3xl font-bold text-white">ผลงานที่โดดเด่น</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- โปรเจกต์ 1 -->
+                <div class="group bg-slate-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-700 hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.2)] transition-all duration-300">
+                    <div class="h-48 overflow-hidden cursor-pointer relative" onclick="openModal('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=600&h=400')">
+                        <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <span class="text-white font-medium bg-blue-600/80 px-4 py-2 rounded-lg backdrop-blur-sm shadow-lg"><i class="fa-solid fa-expand mr-2"></i>ดูรูปภาพขยาย</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=600&h=400" alt="Project 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">แอปพลิเคชันจัดการงาน (Task Manager)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">พัฒนาด้วย HTML, CSS และ JS ช่วยจัดการงานในแต่ละวันได้อย่างมีประสิทธิภาพ</p>
+                    </div>
+                </div>
+
+                <!-- โปรเจกต์ 2 -->
+                <div class="group bg-slate-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-700 hover:border-purple-500/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] transition-all duration-300">
+                    <div class="h-48 overflow-hidden cursor-pointer relative" onclick="openModal('https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=600&h=400')">
+                        <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <span class="text-white font-medium bg-purple-600/80 px-4 py-2 rounded-lg backdrop-blur-sm shadow-lg"><i class="fa-solid fa-expand mr-2"></i>ดูรูปภาพขยาย</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=600&h=400" alt="Project 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">เว็บไซต์ร้านกาแฟ (Cafe E-commerce)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">ออกแบบ UI/UX และพัฒนาส่วนหน้าบ้านสำหรับร้านกาแฟ มีระบบตะกร้าสินค้า</p>
+                    </div>
+                </div>
+
+                <!-- โปรเจกต์ 3 -->
+                <div class="group bg-slate-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-700 hover:border-indigo-500/50 hover:shadow-[0_0_30px_rgba(99,102,241,0.2)] transition-all duration-300">
+                    <div class="h-48 overflow-hidden cursor-pointer relative" onclick="openModal('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600&h=400')">
+                        <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <span class="text-white font-medium bg-indigo-600/80 px-4 py-2 rounded-lg backdrop-blur-sm shadow-lg"><i class="fa-solid fa-expand mr-2"></i>ดูรูปภาพขยาย</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600&h=400" alt="Project 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"/>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">ระบบวิเคราะห์ข้อมูลยอดขาย</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">โปรเจกต์รายวิชา Data Science ใช้ Python ในการวิเคราะห์และทำ Data Visualization</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section (ส่วนเกียรติบัตร) -->
+    <section id="certificates" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50 backdrop-blur-sm border-t border-b border-white/5 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-3 mb-10">
+                <i class="fa-solid fa-award text-purple-400 text-3xl"></i>
+                <h2 class="text-3xl font-bold text-white">เกียรติบัตรและรางวัล</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- ใบที่ 1 -->
+                <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700 hover:border-slate-500 transition-colors">
+                    <div class="h-48 rounded-xl overflow-hidden mb-4 border border-slate-700 cursor-pointer relative group" onclick="openModal('https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&q=80&w=600&h=400')">
+                        <div class="absolute inset-0 bg-slate-900/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <span class="text-white font-medium bg-slate-800/80 px-4 py-2 rounded-lg backdrop-blur-sm border border-slate-600"><i class="fa-solid fa-magnifying-glass-plus mr-2"></i>คลิกเพื่อดู</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&q=80&w=600&h=400" alt="Cert 1" class="w-full h-full object-cover" />
+                    </div>
+                    <h3 class="font-bold text-white line-clamp-1">รางวัลชนะเลิศ Hackathon ประจำปี 2024</h3>
+                    <p class="text-sm text-slate-400 mt-1">กระทรวงดิจิทัลฯ</p>
+                </div>
+
+                <!-- ใบที่ 2 -->
+                <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700 hover:border-slate-500 transition-colors">
+                    <div class="h-48 rounded-xl overflow-hidden mb-4 border border-slate-700 cursor-pointer relative group" onclick="openModal('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=600&h=400')">
+                        <div class="absolute inset-0 bg-slate-900/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <span class="text-white font-medium bg-slate-800/80 px-4 py-2 rounded-lg backdrop-blur-sm border border-slate-600"><i class="fa-solid fa-magnifying-glass-plus mr-2"></i>คลิกเพื่อดู</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=600&h=400" alt="Cert 2" class="w-full h-full object-cover" />
+                    </div>
+                    <h3 class="font-bold text-white line-clamp-1">ใบประกาศนียบัตร Web Development</h3>
+                    <p class="text-sm text-slate-400 mt-1">Udemy Bootcamp</p>
+                </div>
+
+                <!-- ใบที่ 3 -->
+                <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700 hover:border-slate-500 transition-colors">
+                    <div class="h-48 rounded-xl overflow-hidden mb-4 border border-slate-700 cursor-pointer relative group" onclick="openModal('https://images.unsplash.com/photo-1558025137-0b406e9cb1ad?auto=format&fit=crop&q=80&w=600&h=400')">
+                        <div class="absolute inset-0 bg-slate-900/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <span class="text-white font-medium bg-slate-800/80 px-4 py-2 rounded-lg backdrop-blur-sm border border-slate-600"><i class="fa-solid fa-magnifying-glass-plus mr-2"></i>คลิกเพื่อดู</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1558025137-0b406e9cb1ad?auto=format&fit=crop&q=80&w=600&h=400" alt="Cert 3" class="w-full h-full object-cover" />
+                    </div>
+                    <h3 class="font-bold text-white line-clamp-1">ผู้สำเร็จการอบรม UI/UX Design</h3>
+                    <p class="text-sm text-slate-400 mt-1">สถาบันการออกแบบ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section / Footer (ส่วนติดต่อ) -->
+    <section id="contact" class="bg-slate-950 py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800 relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-8 text-white">ช่องทางการติดต่อ</h2>
+            <p class="text-slate-400 mb-10 max-w-xl mx-auto">
+                หากคุณสนใจในผลงานของผม หรือต้องการพูดคุยเกี่ยวกับการร่วมงาน สามารถติดต่อมาได้ตามช่องทางด้านล่างนี้ครับ ยินดีที่ได้รู้จักครับ
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                <!-- เบอร์โทร -->
+                <a href="tel:081-234-5678" class="flex items-center gap-3 bg-white/5 border border-white/10 hover:bg-blue-600/20 hover:border-blue-500/50 p-4 rounded-2xl transition-all w-full md:w-auto justify-center group">
+                    <div class="p-2 bg-blue-500/20 text-blue-400 rounded-full group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <span class="font-medium text-slate-200">081-234-5678</span>
+                </a>
+                
+                <!-- อีเมล -->
+                <a href="mailto:sai.sudlor@example.com" class="flex items-center gap-3 bg-white/5 border border-white/10 hover:bg-purple-600/20 hover:border-purple-500/50 p-4 rounded-2xl transition-all w-full md:w-auto justify-center group">
+                    <div class="p-2 bg-purple-500/20 text-purple-400 rounded-full group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <span class="font-medium text-slate-200">sai.sudlor@example.com</span>
+                </a>
+
+                <!-- ที่อยู่ -->
+                <div class="flex items-center gap-3 bg-white/5 border border-white/10 p-4 rounded-2xl w-full md:w-auto justify-center">
+                    <div class="p-2 bg-slate-700 text-slate-300 rounded-full">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <span class="font-medium text-slate-400">กรุงเทพมหานคร, ประเทศไทย</span>
+                </div>
+            </div>
+            
+            <div class="mt-16 pt-8 border-t border-slate-800 text-slate-600 text-sm">
+                © <span id="year"></span> ซัย สุดหล่อ. All rights reserved.
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal (กล่องดูรูปภาพขนาดใหญ่) -->
+    <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md opacity-0 transition-opacity duration-300" onclick="closeModal()">
+        <div class="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center justify-center transform scale-95 transition-transform duration-300" id="modalContent">
+            <button onclick="closeModal()" class="absolute -top-12 right-0 text-slate-400 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full w-10 h-10 flex items-center justify-center backdrop-blur-sm">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <img id="modalImg" src="" alt="Full screen preview" class="max-w-full max-h-[85vh] object-contain rounded-xl shadow-[0_0_50px_rgba(0,0,0,0.5)] border border-white/10" onclick="event.stopPropagation()"/>
+        </div>
+    </div>
+
+    <!-- JavaScript สำหรับควบคุมการทำงาน -->
+    <script>
+        // ตั้งค่าปีปัจจุบันอัตโนมัติที่ Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ฟังก์ชันเปิด Modal รูปภาพ
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalImg.src = imageSrc;
+            
+            // แสดง Modal (ลบ class hidden)
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // ให้เวลาบราวเซอร์เรนเดอร์เล็กน้อยก่อนเล่น Transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.classList.add('opacity-100');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        // ฟังก์ชันปิด Modal รูปภาพ
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            // เล่น Transition ปิด
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            
+            // รอจนกว่า Transition จะจบแล้วค่อยซ่อน Modal
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+                document.getElementById('modalImg').src = '';
+            }, 300);
+        }
+
+        // ปิด Modal เมื่อกดปุ่ม ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
